@@ -13,7 +13,7 @@ def process_registry(ib, df_pending):
         ticker = row["Ticker"]
         try:
             search_date = str(row["Date"].date())
-            prev_date = str(row["Prev Date"].date())
+            prev_date = str(row["Previous Date"].date())
             entry_time_str = row["Entry Time"].strftime("%H:%M:%S")
 
             print(f"  [Registry] {ticker} | {search_date}")
