@@ -9,33 +9,33 @@ from src.companies import process_companies
 from src.exporter import export_results
 
 def main():
-    print("📂 Leyendo base maestra...")
+    print("📂 Loading master sheet...")
     df_master = pd.read_excel(INPUT_PATH, sheet_name=MASTER_SHEET)
 
     df_pending = df_master[df_master[STATUS_COL].astype(str).str.strip() == PENDING_VAL].copy()
 
     if df_pending.empty:
-        print("ℹ️ No hay registros con Status='Pending'.")
+        print("ℹ️ No pending records found.")
         return
 
-    print(f"🔎 {len(df_pending)} fila(s) encontradas.\n")
+    print(f"🔎 Found {len(df_pending)} pending row(s).\n")
 
     ib = IB()
     ib.connect(TWS_HOST, TWS_PORT, clientId=TWS_CLIENT_ID)
 
     try:
-        print("── Procesando Registry ──────────────────────")
+        print("── Running Registry process ──────────────────────")
         df_registry = process_registry(ib, df_pending)
 
-        print("\n── Procesando Companies ─────────────────────")
+        print("\n── Running Companies process ─────────────────────")
         df_companies = process_companies(ib, df_pending)
 
-        print("\n── Exportando resultados ────────────────────")
+        print("\n── Exporting results ─────────────────────────────")
         export_results(df_registry, df_companies)
 
     finally:
         ib.disconnect()
-        print("🔌 Desconectado de TWS.")
+        print("🔌 Logged out from TWS.")
 
 if __name__ == "__main__":
     main()

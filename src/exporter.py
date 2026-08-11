@@ -9,4 +9,4 @@ def export_results(df_registry, df_companies):
         df_registry.to_excel(writer, sheet_name="Registry Output", index=False)
         df_companies.to_excel(writer, sheet_name="Companies Output", index=False)
 
-    print(f"\n✅ Archivo exportado: {OUTPUT_FILE}")
+    print(f"\n✅ Output file generated: {OUTPUT_FILE}")
